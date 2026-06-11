@@ -136,11 +136,6 @@ if err := pdfsolid.StartPDFToWord("input.pdf", "", "output.docx", opts, &myCallb
 }
 ```
 
-## Documentation
-
-- [Developer Guide](doc/developer_guide_go.md)
-- [API Reference](doc/api_reference_go.html)
-
 ## Contact
 
 - Website: [https://www.pdfsolid.com](https://www.pdfsolid.com/)
