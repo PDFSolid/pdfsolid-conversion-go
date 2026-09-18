@@ -1,3 +1,3 @@
-module github.com/PDFSolid/pdfsolid-conversion-go/v4
+module github.com/PDFSolid/pdfsolid-conversion-go
 
 go 1.21

@@ -30,6 +30,9 @@ type convertOptions struct {
 	FontName                   string
 	PageRanges                 string
 	Languages                  []OCRLanguage
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 func defaultConvertOptions() convertOptions {
@@ -42,7 +45,9 @@ func defaultConvertOptions() convertOptions {
 		ContainAnnotation:          true,
 		TxtTableFormat:             true,
 		AutoCreateFolder:           true,
-		ImageScaling:               1.0,
+		TransparentText:            true,
+		FormulaToImage:             true,
+		ImageScaling:               4.0,
 		PageLayoutMode:             PageLayoutFlow,
 		ExcelWorksheetOption:       ExcelForTable,
 		HtmlPageOption:             HtmlSinglePage,
@@ -66,6 +71,9 @@ type WordOptions struct {
 	OutputDocumentPerPage      bool
 	OCROption                  OCROption
 	Languages                  []OCRLanguage
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 // NewWordOptions returns WordOptions initialized with SDK defaults.
@@ -75,6 +83,7 @@ func NewWordOptions() WordOptions {
 		ContainAnnotation:          true,
 		EnableAILayout:             true,
 		EnableAITableRecognition:   true,
+		FormulaToImage:             true,
 		LayoutMode:                 PageLayoutFlow,
 		ContainPageBackgroundImage: true,
 		OCROption:                  OCRAll,
@@ -95,6 +104,8 @@ func (o WordOptions) toConvert() convertOptions {
 	c.OutputDocumentPerPage = o.OutputDocumentPerPage
 	c.OCROption = o.OCROption
 	c.Languages = o.Languages
+	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
+	c.EnableDocumentDewarp = o.EnableDocumentDewarp
 	return c
 }
 
@@ -114,6 +125,9 @@ type ExcelOptions struct {
 	OutputDocumentPerPage    bool
 	OCROption                OCROption
 	Languages                []OCRLanguage
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 // NewExcelOptions returns ExcelOptions initialized with SDK defaults.
@@ -123,6 +137,7 @@ func NewExcelOptions() ExcelOptions {
 		ContainAnnotation:        true,
 		EnableAILayout:           true,
 		EnableAITableRecognition: true,
+		FormulaToImage:           true,
 		WorksheetOption:          ExcelForTable,
 		AutoCreateFolder:         true,
 		OCROption:                OCRAll,
@@ -145,6 +160,8 @@ func (o ExcelOptions) toConvert() convertOptions {
 	c.OutputDocumentPerPage = o.OutputDocumentPerPage
 	c.OCROption = o.OCROption
 	c.Languages = o.Languages
+	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
+	c.EnableDocumentDewarp = o.EnableDocumentDewarp
 	return c
 }
 
@@ -161,6 +178,9 @@ type PptOptions struct {
 	OutputDocumentPerPage      bool
 	OCROption                  OCROption
 	Languages                  []OCRLanguage
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 // NewPptOptions returns PptOptions initialized with SDK defaults.
@@ -170,6 +190,7 @@ func NewPptOptions() PptOptions {
 		ContainAnnotation:          true,
 		EnableAILayout:             true,
 		EnableAITableRecognition:   true,
+		FormulaToImage:             true,
 		ContainPageBackgroundImage: true,
 		OCROption:                  OCRAll,
 	}
@@ -188,6 +209,8 @@ func (o PptOptions) toConvert() convertOptions {
 	c.OutputDocumentPerPage = o.OutputDocumentPerPage
 	c.OCROption = o.OCROption
 	c.Languages = o.Languages
+	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
+	c.EnableDocumentDewarp = o.EnableDocumentDewarp
 	return c
 }
 
@@ -206,6 +229,9 @@ type HtmlOptions struct {
 	OutputDocumentPerPage      bool
 	OCROption                  OCROption
 	Languages                  []OCRLanguage
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 // NewHtmlOptions returns HtmlOptions initialized with SDK defaults.
@@ -215,6 +241,7 @@ func NewHtmlOptions() HtmlOptions {
 		ContainAnnotation:          true,
 		EnableAILayout:             true,
 		EnableAITableRecognition:   true,
+		FormulaToImage:             true,
 		LayoutMode:                 PageLayoutFlow,
 		PageOption:                 HtmlSinglePage,
 		ContainPageBackgroundImage: true,
@@ -237,6 +264,8 @@ func (o HtmlOptions) toConvert() convertOptions {
 	c.OutputDocumentPerPage = o.OutputDocumentPerPage
 	c.OCROption = o.OCROption
 	c.Languages = o.Languages
+	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
+	c.EnableDocumentDewarp = o.EnableDocumentDewarp
 	return c
 }
 
@@ -254,7 +283,7 @@ func NewImageOptions() ImageOptions {
 	return ImageOptions{
 		ImageType:      ImageJPG,
 		ImageColorMode: ImageColor,
-		ImageScaling:   1.0,
+		ImageScaling:   4.0,
 	}
 }
 
@@ -280,6 +309,9 @@ type MarkdownOptions struct {
 	OutputDocumentPerPage    bool
 	OCROption                OCROption
 	Languages                []OCRLanguage
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 // NewMarkdownOptions returns MarkdownOptions initialized with SDK defaults.
@@ -305,6 +337,8 @@ func (o MarkdownOptions) toConvert() convertOptions {
 	c.OutputDocumentPerPage = o.OutputDocumentPerPage
 	c.OCROption = o.OCROption
 	c.Languages = o.Languages
+	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
+	c.EnableDocumentDewarp = o.EnableDocumentDewarp
 	return c
 }
 
@@ -321,6 +355,9 @@ type RtfOptions struct {
 	OutputDocumentPerPage      bool
 	OCROption                  OCROption
 	Languages                  []OCRLanguage
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 // NewRtfOptions returns RtfOptions initialized with SDK defaults.
@@ -330,6 +367,7 @@ func NewRtfOptions() RtfOptions {
 		ContainAnnotation:          true,
 		EnableAILayout:             true,
 		EnableAITableRecognition:   true,
+		FormulaToImage:             true,
 		ContainPageBackgroundImage: true,
 		OCROption:                  OCRAll,
 	}
@@ -348,6 +386,8 @@ func (o RtfOptions) toConvert() convertOptions {
 	c.OutputDocumentPerPage = o.OutputDocumentPerPage
 	c.OCROption = o.OCROption
 	c.Languages = o.Languages
+	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
+	c.EnableDocumentDewarp = o.EnableDocumentDewarp
 	return c
 }
 
@@ -361,6 +401,9 @@ type TxtOptions struct {
 	OutputDocumentPerPage    bool
 	OCROption                OCROption
 	Languages                []OCRLanguage
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 // NewTxtOptions returns TxtOptions initialized with SDK defaults.
@@ -384,6 +427,8 @@ func (o TxtOptions) toConvert() convertOptions {
 	c.OutputDocumentPerPage = o.OutputDocumentPerPage
 	c.OCROption = o.OCROption
 	c.Languages = o.Languages
+	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
+	c.EnableDocumentDewarp = o.EnableDocumentDewarp
 	return c
 }
 
@@ -399,6 +444,9 @@ type JsonOptions struct {
 	OutputDocumentPerPage    bool
 	OCROption                OCROption
 	Languages                []OCRLanguage
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 // NewJsonOptions returns JsonOptions initialized with SDK defaults.
@@ -426,6 +474,8 @@ func (o JsonOptions) toConvert() convertOptions {
 	c.OutputDocumentPerPage = o.OutputDocumentPerPage
 	c.OCROption = o.OCROption
 	c.Languages = o.Languages
+	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
+	c.EnableDocumentDewarp = o.EnableDocumentDewarp
 	return c
 }
 
@@ -441,6 +491,9 @@ type SearchablePdfOptions struct {
 	OCROption                  OCROption
 	Languages                  []OCRLanguage
 	TransparentText            bool
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 // NewSearchablePdfOptions returns SearchablePdfOptions initialized with SDK defaults.
@@ -448,8 +501,10 @@ func NewSearchablePdfOptions() SearchablePdfOptions {
 	return SearchablePdfOptions{
 		ContainImage:               true,
 		EnableAITableRecognition:   true,
+		FormulaToImage:             true,
 		ContainPageBackgroundImage: true,
 		OCROption:                  OCRAll,
+		TransparentText:            true,
 	}
 }
 
@@ -465,6 +520,8 @@ func (o SearchablePdfOptions) toConvert() convertOptions {
 	c.OutputDocumentPerPage = o.OutputDocumentPerPage
 	c.OCROption = o.OCROption
 	c.Languages = o.Languages
+	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
+	c.EnableDocumentDewarp = o.EnableDocumentDewarp
 	return c
 }
 
@@ -477,6 +534,9 @@ type OfdOptions struct {
 	OutputDocumentPerPage    bool
 	OCROption                OCROption
 	Languages                []OCRLanguage
+
+	EnableDocumentOrientationClassification bool
+	EnableDocumentDewarp                    bool
 }
 
 // NewOfdOptions returns OfdOptions initialized with SDK defaults.
@@ -484,6 +544,7 @@ func NewOfdOptions() OfdOptions {
 	return OfdOptions{
 		EnableAITableRecognition: true,
 		OCROption:                OCRAll,
+		TransparentText:          true,
 	}
 }
 
@@ -496,5 +557,7 @@ func (o OfdOptions) toConvert() convertOptions {
 	c.OutputDocumentPerPage = o.OutputDocumentPerPage
 	c.OCROption = o.OCROption
 	c.Languages = o.Languages
+	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
+	c.EnableDocumentDewarp = o.EnableDocumentDewarp
 	return c
 }
