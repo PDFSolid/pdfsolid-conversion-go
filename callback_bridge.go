@@ -2,10 +2,10 @@ package pdfsolid
 
 /*
 #cgo CFLAGS: -I. -Iinclude -Iinclude/common -D_CRT_SECURE_NO_WARNINGS
-#cgo windows LDFLAGS: -L${SRCDIR}/lib/windows/amd64 -lpdfsolidconversionsdk
-#cgo linux   LDFLAGS: -L${SRCDIR}/lib/linux/amd64   -lpdfsolidconversionsdk -Wl,-rpath,$ORIGIN
-#cgo darwin,amd64 LDFLAGS: -L${SRCDIR}/lib/darwin/amd64 -lpdfsolidconversionsdk
-#cgo darwin,arm64 LDFLAGS: -L${SRCDIR}/lib/darwin/arm64 -lpdfsolidconversionsdk
+#cgo windows,amd64 LDFLAGS: -L${SRCDIR}/lib/windows/amd64 -lpdfsolidconversionsdk
+#cgo linux,amd64 LDFLAGS: -L${SRCDIR}/lib/linux/amd64 -lpdfsolidconversionsdk -Wl,-rpath-link,${SRCDIR}/lib/linux/amd64 -Wl,-rpath,$ORIGIN
+#cgo darwin,amd64 LDFLAGS: -L${SRCDIR}/lib/darwin/amd64 -lpdfsolidconversionsdk -Wl,-rpath,${SRCDIR}/lib/darwin/amd64
+#cgo darwin,arm64 LDFLAGS: -L${SRCDIR}/lib/darwin/arm64 -lpdfsolidconversionsdk -Wl,-rpath,${SRCDIR}/lib/darwin/arm64
 
 #include <stdlib.h>
 #include "bridge.h"

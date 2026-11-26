@@ -23,6 +23,12 @@ func LicenseVerify(license, deviceID, appID string) error {
 	return ErrorCode(rc).toError()
 }
 
+// GetLicenseType returns the type of the verified license without consuming quota.
+// It returns LicenseUnknown before verification, after failure, or while releasing.
+func GetLicenseType() LicenseType {
+	return LicenseType(C.pdfsolid_go_get_license_type())
+}
+
 // Initialize prepares the SDK with the given resource directory. Must be
 // called once before any conversion API and after a successful LicenseVerify.
 func Initialize(resourcePath string) {
@@ -31,7 +37,8 @@ func Initialize(resourcePath string) {
 	C.pdfsolid_go_initialize(cPath)
 }
 
-// Release tears down all SDK resources. Pair with Initialize.
+// Release tears down all SDK resources. Pair with Initialize and call only
+// after stopping new SDK calls and waiting for active callers.
 func Release() {
 	C.pdfsolid_go_release()
 }
@@ -41,8 +48,9 @@ func SetLogger(enableInfo, enableWarning bool) {
 	C.pdfsolid_go_set_logger(C.bool(enableInfo), C.bool(enableWarning))
 }
 
-// SetDocumentAIModel installs the document AI model used for OCR/layout/table
-// recognition. gpuID = -1 disables GPU acceleration.
+// SetDocumentAIModel loads and merges capabilities from a model package.
+// A failed load does not clear capabilities from earlier packages. Use gpuID
+// -1 for CPU. Serialize model configuration and wait for active callers first.
 func SetDocumentAIModel(modelPath string, gpuID int) error {
 	cPath := C.CString(modelPath)
 	defer C.free(unsafe.Pointer(cPath))
@@ -62,8 +70,8 @@ func SetDocumentAIModelCount(layoutModelCount, tableModelCount int) {
 	C.pdfsolid_go_set_document_ai_model_count(C.int(layoutModelCount), C.int(tableModelCount))
 }
 
-// GetPageCount returns the page count of filePath, or a negative value on
-// failure. Pass an empty password for non-encrypted documents.
+// GetPageCount returns the page count, 0 if the PDF cannot be opened, or -1
+// while library resources are being released or configured.
 func GetPageCount(filePath, password string) int {
 	cFile := C.CString(filePath)
 	cPwd := C.CString(password)

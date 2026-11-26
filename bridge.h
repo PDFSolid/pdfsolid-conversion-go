@@ -91,6 +91,11 @@ typedef struct {
     int language_count;
     bool enable_document_orientation_classification;
     bool enable_document_dewarp;
+    bool enable_auto_page_size;
+    float custom_page_width;
+    float custom_page_height;
+    int table_recognition_accuracy;
+    int word_pdf_bookmark_mode;
 } GoConvertOption;
 
 /* Opaque handle used to identify a Go-side callback in the registry. 0 means
@@ -112,6 +117,7 @@ typedef uintptr_t GoCallbackHandle;
 
 /* ----- Common SDK functions ----- */
 int  pdfsolid_go_license_verify(const char* license, const char* device_id, const char* app_id);
+int  pdfsolid_go_get_license_type(void);
 void pdfsolid_go_initialize(const char* resource_path);
 void pdfsolid_go_release(void);
 void pdfsolid_go_set_logger(bool enable_info, bool enable_warning);
@@ -135,6 +141,9 @@ int pdfsolid_go_pdf_to_txt(const char* file_path, const char* password, const ch
 int pdfsolid_go_pdf_to_json(const char* file_path, const char* password, const char* output_path, const GoConvertOption* options, GoCallbackHandle cb, int callback_flags);
 int pdfsolid_go_pdf_to_searchable_pdf(const char* file_path, const char* password, const char* output_path, const GoConvertOption* options, GoCallbackHandle cb, int callback_flags);
 int pdfsolid_go_pdf_to_ofd(const char* file_path, const char* password, const char* output_path, const GoConvertOption* options, GoCallbackHandle cb, int callback_flags);
+
+/* diagnostics must be a CPDF_WORD_TO_PDF_DIAGNOSTICS_SIZE-byte buffer. */
+int pdfsolid_go_word_to_pdf(const char* file_path, const char* output_path, const GoConvertOption* options, GoCallbackHandle cb, int callback_flags, char* diagnostics);
 
 /* The goCB* trampolines are implemented in Go and exposed by cgo via the
  * generated _cgo_export.h header. bridge.c includes that header directly so

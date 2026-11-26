@@ -114,6 +114,32 @@ func (c ErrorCode) toError() error {
 	return c
 }
 
+// LicenseType mirrors CLicenseType.
+type LicenseType int
+
+const (
+	LicenseUnknown LicenseType = 0
+	LicenseTrial   LicenseType = 1
+	LicenseFormal  LicenseType = 2
+)
+
+// TableRecognitionAccuracy selects the built-in table recognition profile.
+type TableRecognitionAccuracy int
+
+const (
+	TableRecognitionHighAccuracy TableRecognitionAccuracy = 0 // Requires table_legacy.model.
+	TableRecognitionBalanced     TableRecognitionAccuracy = 1 // SDK default; uses documentai.model.
+)
+
+// WordPDFBookmarkMode controls how StartWordToPDF builds the PDF outline.
+type WordPDFBookmarkMode int
+
+const (
+	WordPDFBookmarkNone          WordPDFBookmarkMode = 0
+	WordPDFBookmarkHeadings      WordPDFBookmarkMode = 1
+	WordPDFBookmarkWordBookmarks WordPDFBookmarkMode = 2
+)
+
 // OCRLanguage mirrors COCRLanguage.
 type OCRLanguage int
 

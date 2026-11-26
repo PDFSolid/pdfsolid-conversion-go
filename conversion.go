@@ -3,11 +3,13 @@ package pdfsolid
 /*
 #include <stdlib.h>
 #include "bridge.h"
+#include "pdfsolid_conversion_c.h"
 */
 import "C"
 
 import (
 	"runtime"
+	"strings"
 	"unsafe"
 )
 
@@ -67,6 +69,11 @@ func runConvert(fn converter, filePath, password, outputPath string, opts conver
 	}
 	cOpt.enable_document_orientation_classification = C.bool(opts.EnableDocumentOrientationClassification)
 	cOpt.enable_document_dewarp = C.bool(opts.EnableDocumentDewarp)
+	cOpt.enable_auto_page_size = C.bool(opts.EnableAutoPageSize)
+	cOpt.custom_page_width = C.float(opts.CustomPageWidth)
+	cOpt.custom_page_height = C.float(opts.CustomPageHeight)
+	cOpt.table_recognition_accuracy = C.int(opts.TableRecognitionAccuracy)
+	cOpt.word_pdf_bookmark_mode = C.int(opts.WordPDFBookmarkMode)
 
 	handle, cleanup := registerCallback(cb)
 	defer cleanup()
@@ -92,6 +99,20 @@ func StartPDFToWord(filePath, password, outputPath string, opts WordOptions, cb 
 	return runConvert(func(f, p, o *C.char, opt *C.GoConvertOption, h C.GoCallbackHandle, fl C.int) C.int {
 		return C.pdfsolid_go_pdf_to_word(f, p, o, opt, h, fl)
 	}, filePath, password, outputPath, opts.toConvert(), cb)
+}
+
+// StartWordToPDF converts a Word document to PDF at outputPath. It returns the
+// native UTF-8 diagnostics, if any, along with the status as an error.
+// In particular, ErrUnsupportedFeature can indicate reduced fidelity even when
+// a PDF was written. Check the first diagnostics line for output=produced or
+// output=not_produced before using such an output.
+func StartWordToPDF(filePath, outputPath string, opts WordToPDFOptions, cb ConvertCallback) (diagnostics string, err error) {
+	var buf [C.CPDF_WORD_TO_PDF_DIAGNOSTICS_SIZE]C.char
+	err = runConvert(func(f, _, o *C.char, opt *C.GoConvertOption, h C.GoCallbackHandle, fl C.int) C.int {
+		return C.pdfsolid_go_word_to_pdf(f, o, opt, h, fl, &buf[0])
+	}, filePath, "", outputPath, opts.toConvert(), cb)
+	diagnostics, _, _ = strings.Cut(C.GoStringN(&buf[0], C.int(len(buf))), "\x00")
+	return diagnostics, err
 }
 
 // StartPDFToExcel converts a PDF document to an Excel document.

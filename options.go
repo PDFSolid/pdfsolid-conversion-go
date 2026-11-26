@@ -33,6 +33,11 @@ type convertOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+	EnableAutoPageSize                      bool
+	CustomPageWidth                         float32
+	CustomPageHeight                        float32
+	TableRecognitionAccuracy                TableRecognitionAccuracy
+	WordPDFBookmarkMode                     WordPDFBookmarkMode
 }
 
 func defaultConvertOptions() convertOptions {
@@ -54,6 +59,7 @@ func defaultConvertOptions() convertOptions {
 		OCROption:                  OCRAll,
 		ImageColorMode:             ImageColor,
 		ImageType:                  ImageJPG,
+		TableRecognitionAccuracy:   TableRecognitionBalanced,
 	}
 }
 
@@ -74,11 +80,21 @@ type WordOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+
+	// Image input only: derive page size from resolution and match standard paper.
+	EnableAutoPageSize bool
+	// Set both dimensions in points to override automatic page sizing.
+	CustomPageWidth  float32
+	CustomPageHeight float32
+
+	// Profile for built-in AI table recognition. Use the constructor for the default.
+	TableRecognitionAccuracy TableRecognitionAccuracy
 }
 
 // NewWordOptions returns WordOptions initialized with SDK defaults.
 func NewWordOptions() WordOptions {
 	return WordOptions{
+		TableRecognitionAccuracy:   TableRecognitionBalanced,
 		ContainImage:               true,
 		ContainAnnotation:          true,
 		EnableAILayout:             true,
@@ -106,6 +122,10 @@ func (o WordOptions) toConvert() convertOptions {
 	c.Languages = o.Languages
 	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
 	c.EnableDocumentDewarp = o.EnableDocumentDewarp
+	c.EnableAutoPageSize = o.EnableAutoPageSize
+	c.CustomPageWidth = o.CustomPageWidth
+	c.CustomPageHeight = o.CustomPageHeight
+	c.TableRecognitionAccuracy = o.TableRecognitionAccuracy
 	return c
 }
 
@@ -128,11 +148,21 @@ type ExcelOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+
+	// Image input only: derive page size from resolution and match standard paper.
+	EnableAutoPageSize bool
+	// Set both dimensions in points to override automatic page sizing.
+	CustomPageWidth  float32
+	CustomPageHeight float32
+
+	// Profile for built-in AI table recognition. Use the constructor for the default.
+	TableRecognitionAccuracy TableRecognitionAccuracy
 }
 
 // NewExcelOptions returns ExcelOptions initialized with SDK defaults.
 func NewExcelOptions() ExcelOptions {
 	return ExcelOptions{
+		TableRecognitionAccuracy: TableRecognitionBalanced,
 		ContainImage:             true,
 		ContainAnnotation:        true,
 		EnableAILayout:           true,
@@ -162,6 +192,10 @@ func (o ExcelOptions) toConvert() convertOptions {
 	c.Languages = o.Languages
 	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
 	c.EnableDocumentDewarp = o.EnableDocumentDewarp
+	c.EnableAutoPageSize = o.EnableAutoPageSize
+	c.CustomPageWidth = o.CustomPageWidth
+	c.CustomPageHeight = o.CustomPageHeight
+	c.TableRecognitionAccuracy = o.TableRecognitionAccuracy
 	return c
 }
 
@@ -181,11 +215,21 @@ type PptOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+
+	// Image input only: derive page size from resolution and match standard paper.
+	EnableAutoPageSize bool
+	// Set both dimensions in points to override automatic page sizing.
+	CustomPageWidth  float32
+	CustomPageHeight float32
+
+	// Profile for built-in AI table recognition. Use the constructor for the default.
+	TableRecognitionAccuracy TableRecognitionAccuracy
 }
 
 // NewPptOptions returns PptOptions initialized with SDK defaults.
 func NewPptOptions() PptOptions {
 	return PptOptions{
+		TableRecognitionAccuracy:   TableRecognitionBalanced,
 		ContainImage:               true,
 		ContainAnnotation:          true,
 		EnableAILayout:             true,
@@ -211,6 +255,10 @@ func (o PptOptions) toConvert() convertOptions {
 	c.Languages = o.Languages
 	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
 	c.EnableDocumentDewarp = o.EnableDocumentDewarp
+	c.EnableAutoPageSize = o.EnableAutoPageSize
+	c.CustomPageWidth = o.CustomPageWidth
+	c.CustomPageHeight = o.CustomPageHeight
+	c.TableRecognitionAccuracy = o.TableRecognitionAccuracy
 	return c
 }
 
@@ -232,11 +280,21 @@ type HtmlOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+
+	// Image input only: derive page size from resolution and match standard paper.
+	EnableAutoPageSize bool
+	// Set both dimensions in points to override automatic page sizing.
+	CustomPageWidth  float32
+	CustomPageHeight float32
+
+	// Profile for built-in AI table recognition. Use the constructor for the default.
+	TableRecognitionAccuracy TableRecognitionAccuracy
 }
 
 // NewHtmlOptions returns HtmlOptions initialized with SDK defaults.
 func NewHtmlOptions() HtmlOptions {
 	return HtmlOptions{
+		TableRecognitionAccuracy:   TableRecognitionBalanced,
 		ContainImage:               true,
 		ContainAnnotation:          true,
 		EnableAILayout:             true,
@@ -266,6 +324,10 @@ func (o HtmlOptions) toConvert() convertOptions {
 	c.Languages = o.Languages
 	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
 	c.EnableDocumentDewarp = o.EnableDocumentDewarp
+	c.EnableAutoPageSize = o.EnableAutoPageSize
+	c.CustomPageWidth = o.CustomPageWidth
+	c.CustomPageHeight = o.CustomPageHeight
+	c.TableRecognitionAccuracy = o.TableRecognitionAccuracy
 	return c
 }
 
@@ -276,6 +338,12 @@ type ImageOptions struct {
 	ImageScaling   float32
 	PathEnhance    bool
 	PageRanges     string
+
+	// Image input only: derive page size from resolution and match standard paper.
+	EnableAutoPageSize bool
+	// Set both dimensions in points to override automatic page sizing.
+	CustomPageWidth  float32
+	CustomPageHeight float32
 }
 
 // NewImageOptions returns ImageOptions initialized with SDK defaults.
@@ -295,6 +363,9 @@ func (o ImageOptions) toConvert() convertOptions {
 	c.ImagePathEnhance = o.PathEnhance
 	c.PageRanges = o.PageRanges
 	c.FormulaToImage = false
+	c.EnableAutoPageSize = o.EnableAutoPageSize
+	c.CustomPageWidth = o.CustomPageWidth
+	c.CustomPageHeight = o.CustomPageHeight
 	return c
 }
 
@@ -312,11 +383,21 @@ type MarkdownOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+
+	// Image input only: derive page size from resolution and match standard paper.
+	EnableAutoPageSize bool
+	// Set both dimensions in points to override automatic page sizing.
+	CustomPageWidth  float32
+	CustomPageHeight float32
+
+	// Profile for built-in AI table recognition. Use the constructor for the default.
+	TableRecognitionAccuracy TableRecognitionAccuracy
 }
 
 // NewMarkdownOptions returns MarkdownOptions initialized with SDK defaults.
 func NewMarkdownOptions() MarkdownOptions {
 	return MarkdownOptions{
+		TableRecognitionAccuracy: TableRecognitionBalanced,
 		ContainImage:             true,
 		ContainAnnotation:        true,
 		EnableAILayout:           true,
@@ -339,6 +420,10 @@ func (o MarkdownOptions) toConvert() convertOptions {
 	c.Languages = o.Languages
 	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
 	c.EnableDocumentDewarp = o.EnableDocumentDewarp
+	c.EnableAutoPageSize = o.EnableAutoPageSize
+	c.CustomPageWidth = o.CustomPageWidth
+	c.CustomPageHeight = o.CustomPageHeight
+	c.TableRecognitionAccuracy = o.TableRecognitionAccuracy
 	return c
 }
 
@@ -358,11 +443,21 @@ type RtfOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+
+	// Image input only: derive page size from resolution and match standard paper.
+	EnableAutoPageSize bool
+	// Set both dimensions in points to override automatic page sizing.
+	CustomPageWidth  float32
+	CustomPageHeight float32
+
+	// Profile for built-in AI table recognition. Use the constructor for the default.
+	TableRecognitionAccuracy TableRecognitionAccuracy
 }
 
 // NewRtfOptions returns RtfOptions initialized with SDK defaults.
 func NewRtfOptions() RtfOptions {
 	return RtfOptions{
+		TableRecognitionAccuracy:   TableRecognitionBalanced,
 		ContainImage:               true,
 		ContainAnnotation:          true,
 		EnableAILayout:             true,
@@ -388,6 +483,10 @@ func (o RtfOptions) toConvert() convertOptions {
 	c.Languages = o.Languages
 	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
 	c.EnableDocumentDewarp = o.EnableDocumentDewarp
+	c.EnableAutoPageSize = o.EnableAutoPageSize
+	c.CustomPageWidth = o.CustomPageWidth
+	c.CustomPageHeight = o.CustomPageHeight
+	c.TableRecognitionAccuracy = o.TableRecognitionAccuracy
 	return c
 }
 
@@ -404,11 +503,15 @@ type TxtOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+
+	// Profile for built-in AI table recognition. Use the constructor for the default.
+	TableRecognitionAccuracy TableRecognitionAccuracy
 }
 
 // NewTxtOptions returns TxtOptions initialized with SDK defaults.
 func NewTxtOptions() TxtOptions {
 	return TxtOptions{
+		TableRecognitionAccuracy: TableRecognitionBalanced,
 		EnableAILayout:           true,
 		EnableAITableRecognition: true,
 		TableFormat:              true,
@@ -429,6 +532,7 @@ func (o TxtOptions) toConvert() convertOptions {
 	c.Languages = o.Languages
 	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
 	c.EnableDocumentDewarp = o.EnableDocumentDewarp
+	c.TableRecognitionAccuracy = o.TableRecognitionAccuracy
 	return c
 }
 
@@ -447,11 +551,21 @@ type JsonOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+
+	// Image input only: derive page size from resolution and match standard paper.
+	EnableAutoPageSize bool
+	// Set both dimensions in points to override automatic page sizing.
+	CustomPageWidth  float32
+	CustomPageHeight float32
+
+	// Profile for built-in AI table recognition. Use the constructor for the default.
+	TableRecognitionAccuracy TableRecognitionAccuracy
 }
 
 // NewJsonOptions returns JsonOptions initialized with SDK defaults.
 func NewJsonOptions() JsonOptions {
 	return JsonOptions{
+		TableRecognitionAccuracy: TableRecognitionBalanced,
 		ContainImage:             true,
 		ContainAnnotation:        true,
 		EnableAILayout:           true,
@@ -476,6 +590,10 @@ func (o JsonOptions) toConvert() convertOptions {
 	c.Languages = o.Languages
 	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
 	c.EnableDocumentDewarp = o.EnableDocumentDewarp
+	c.EnableAutoPageSize = o.EnableAutoPageSize
+	c.CustomPageWidth = o.CustomPageWidth
+	c.CustomPageHeight = o.CustomPageHeight
+	c.TableRecognitionAccuracy = o.TableRecognitionAccuracy
 	return c
 }
 
@@ -494,6 +612,12 @@ type SearchablePdfOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+
+	// Image input only: derive page size from resolution and match standard paper.
+	EnableAutoPageSize bool
+	// Set both dimensions in points to override automatic page sizing.
+	CustomPageWidth  float32
+	CustomPageHeight float32
 }
 
 // NewSearchablePdfOptions returns SearchablePdfOptions initialized with SDK defaults.
@@ -522,6 +646,9 @@ func (o SearchablePdfOptions) toConvert() convertOptions {
 	c.Languages = o.Languages
 	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
 	c.EnableDocumentDewarp = o.EnableDocumentDewarp
+	c.EnableAutoPageSize = o.EnableAutoPageSize
+	c.CustomPageWidth = o.CustomPageWidth
+	c.CustomPageHeight = o.CustomPageHeight
 	return c
 }
 
@@ -537,6 +664,12 @@ type OfdOptions struct {
 
 	EnableDocumentOrientationClassification bool
 	EnableDocumentDewarp                    bool
+
+	// Image input only: derive page size from resolution and match standard paper.
+	EnableAutoPageSize bool
+	// Set both dimensions in points to override automatic page sizing.
+	CustomPageWidth  float32
+	CustomPageHeight float32
 }
 
 // NewOfdOptions returns OfdOptions initialized with SDK defaults.
@@ -559,5 +692,26 @@ func (o OfdOptions) toConvert() convertOptions {
 	c.Languages = o.Languages
 	c.EnableDocumentOrientationClassification = o.EnableDocumentOrientationClassification
 	c.EnableDocumentDewarp = o.EnableDocumentDewarp
+	c.EnableAutoPageSize = o.EnableAutoPageSize
+	c.CustomPageWidth = o.CustomPageWidth
+	c.CustomPageHeight = o.CustomPageHeight
+	return c
+}
+
+// WordToPDFOptions configures Word-to-PDF conversion. The zero value converts
+// all pages and does not generate PDF bookmarks.
+type WordToPDFOptions struct {
+	// PageRanges selects pages, e.g. "1-3,5". Empty selects all pages.
+	PageRanges   string
+	BookmarkMode WordPDFBookmarkMode
+}
+
+// NewWordToPDFOptions returns the SDK's default Word-to-PDF options.
+func NewWordToPDFOptions() WordToPDFOptions { return WordToPDFOptions{} }
+
+func (o WordToPDFOptions) toConvert() convertOptions {
+	c := defaultConvertOptions()
+	c.PageRanges = o.PageRanges
+	c.WordPDFBookmarkMode = o.BookmarkMode
 	return c
 }

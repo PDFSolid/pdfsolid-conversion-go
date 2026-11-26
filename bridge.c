@@ -143,6 +143,11 @@ static void fill_convert_option(CConvertOption* dst, const GoConvertOption* src,
     dst->language_count = n;
     dst->enable_document_orientation_classification = src->enable_document_orientation_classification;
     dst->enable_document_dewarp = src->enable_document_dewarp;
+    dst->enable_auto_page_size = src->enable_auto_page_size;
+    dst->custom_page_width = src->custom_page_width;
+    dst->custom_page_height = src->custom_page_height;
+    dst->table_recognition_accuracy = (CTableRecognitionAccuracy)src->table_recognition_accuracy;
+    dst->word_pdf_bookmark_mode = (CWordPdfBookmarkMode)src->word_pdf_bookmark_mode;
 }
 
 /* Build a populated CConvertCallback. Optional handlers (ocr/layout/table
@@ -199,6 +204,10 @@ static int dispatch_convert(StartFunc fn, const char* file_path, const char* pas
 
 int pdfsolid_go_license_verify(const char* license, const char* device_id, const char* app_id) {
     return (int)CPDF_LicenseVerify(license ? license : "", device_id ? device_id : "", app_id ? app_id : "");
+}
+
+int pdfsolid_go_get_license_type(void) {
+    return (int)CPDF_GetLicenseType();
 }
 
 void pdfsolid_go_initialize(const char* resource_path) {
@@ -261,6 +270,31 @@ void pdfsolid_go_get_version(char* version_buf) {
 
 int pdfsolid_go_pdf_to_word(const char* file_path, const char* password, const char* output_path, const GoConvertOption* options, GoCallbackHandle cb, int callback_flags) {
     return dispatch_convert(CPDF_StartPDFToWord, file_path, password, output_path, options, cb, callback_flags);
+}
+int pdfsolid_go_word_to_pdf(const char* file_path, const char* output_path, const GoConvertOption* options, GoCallbackHandle cb_handle, int callback_flags, char* diagnostics) {
+    CConvertOption sdk_opt;
+    COCRLanguage lang_buf[MAX_OCR_LANGUAGES];
+    fill_convert_option(&sdk_opt, options, lang_buf, MAX_OCR_LANGUAGES);
+
+    CConvertCallback cb;
+    CConvertCallback* callback = NULL;
+    if (cb_handle) {
+        build_callback(&cb, callback_flags);
+        callback = &cb;
+    }
+    GoCallbackHandle previous = g_active_handle;
+    g_active_handle = cb_handle;
+#if defined(_WIN32)
+    wchar_t* w_file = utf8_to_wide(file_path);
+    wchar_t* w_out = utf8_to_wide(output_path);
+    CSDKErrorCode rc = CPDF_StartWordToPDF(w_file, w_out, sdk_opt, callback, diagnostics);
+    FREE_PATH(w_file);
+    FREE_PATH(w_out);
+#else
+    CSDKErrorCode rc = CPDF_StartWordToPDF(file_path, output_path, sdk_opt, callback, diagnostics);
+#endif
+    g_active_handle = previous;
+    return (int)rc;
 }
 int pdfsolid_go_pdf_to_excel(const char* file_path, const char* password, const char* output_path, const GoConvertOption* options, GoCallbackHandle cb, int callback_flags) {
     return dispatch_convert(CPDF_StartPDFToExcel, file_path, password, output_path, options, cb, callback_flags);
